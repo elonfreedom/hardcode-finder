@@ -83,6 +83,12 @@ def create_parser() -> argparse.ArgumentParser:
         help="不显示修改建议",
     )
 
+    parser.add_argument(
+        "--ignore-logs",
+        action="store_true",
+        help="忽略日志语句中的硬编码 (print, console.log, logger 等)",
+    )
+
     return parser
 
 
@@ -125,6 +131,7 @@ def main(args: list[str] = None) -> int:
         detect_urls=detect_urls,
         detect_configs=detect_configs,
         detect_layouts=detect_layouts,
+        ignore_logs=parsed_args.ignore_logs,
     )
 
     # 创建扫描器

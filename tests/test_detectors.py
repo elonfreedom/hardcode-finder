@@ -301,5 +301,52 @@ class TestLayoutDetector:
         assert all(f.severity.value == "medium" for f in findings)
 
 
+class TestIgnoreLogs:
+    """测试忽略日志功能"""
+
+    def test_string_detector_ignore_logs(self):
+        detector = StringDetector(ignore_logs=True)
+        # 日志语句应该被忽略
+        line = 'print("操作失败，请重试")'
+        findings = detector.detect(line, 1, "test.py")
+        assert len(findings) == 0
+
+        # 非日志语句应该被检测
+        line = 'message = "操作失败，请重试"'
+        findings = detector.detect(line, 1, "test.py")
+        assert len(findings) == 1
+
+    def test_number_detector_ignore_logs(self):
+        detector = NumberDetector(ignore_logs=True)
+        # 日志语句应该被忽略
+        line = 'console.log("timeout:", 3600)'
+        findings = detector.detect(line, 1, "test.js")
+        assert len(findings) == 0
+
+        # 非日志语句应该被检测
+        line = 'result = value * 3600'
+        findings = detector.detect(line, 1, "test.py")
+        assert len(findings) == 1
+
+    def test_config_detector_ignore_logs(self):
+        detector = ConfigDetector(ignore_logs=True)
+        # 日志语句应该被忽略
+        line = 'logger.info("timeout = 30")'
+        findings = detector.detect(line, 1, "test.py")
+        assert len(findings) == 0
+
+        # 非日志语句应该被检测
+        line = 'timeout = 30'
+        findings = detector.detect(line, 1, "test.py")
+        assert len(findings) == 1
+
+    def test_ignore_logs_disabled_by_default(self):
+        detector = StringDetector()
+        # 默认不忽略日志
+        line = 'print("操作失败")'
+        findings = detector.detect(line, 1, "test.py")
+        assert len(findings) == 1
+
+
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])

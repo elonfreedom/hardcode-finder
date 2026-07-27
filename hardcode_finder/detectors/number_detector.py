@@ -36,7 +36,8 @@ class NumberDetector(BaseDetector):
         "width", "height", "duration", "period", "rate",
     ]
 
-    def __init__(self, check_config_context: bool = True):
+    def __init__(self, check_config_context: bool = True, ignore_logs: bool = False):
+        super().__init__(ignore_logs=ignore_logs)
         self.check_config_context = check_config_context
 
     def detect(
@@ -55,6 +56,10 @@ class NumberDetector(BaseDetector):
 
         # 跳过常量定义行
         if self._is_constant_definition(line):
+            return findings
+
+        # 跳过日志语句（如果启用）
+        if self.ignore_logs and self._is_log_statement(line):
             return findings
 
         # 跳过枚举值

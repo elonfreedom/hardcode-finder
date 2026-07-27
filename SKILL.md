@@ -50,6 +50,7 @@ python3 -m hardcode_finder --format json /path/to/project > report.json
 | `--type` | `-t` | 指定检测类型（string/number/url/config/layout） |
 | `--format` | `-f` | 输出格式（text/json/csv） |
 | `--ignore` | `-i` | 忽略的目录（逗号分隔） |
+| `--ignore-logs` | | 忽略日志语句中的硬编码 |
 | `--min-severity` | | 最低严重级别（high/medium/low） |
 | `--no-color` | | 禁用彩色输出 |
 | `--no-suggestions` | | 不显示修改建议 |

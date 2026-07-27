@@ -26,7 +26,8 @@ class StringDetector(BaseDetector):
     # 包含CJK字符
     CJK_PATTERN = re.compile(r"[一-鿿぀-ゟ゠-ヿ]")
 
-    def __init__(self, min_length: int = 3, check_cjk: bool = True):
+    def __init__(self, min_length: int = 3, check_cjk: bool = True, ignore_logs: bool = False):
+        super().__init__(ignore_logs=ignore_logs)
         self.min_length = min_length
         self.check_cjk = check_cjk
 
@@ -50,6 +51,10 @@ class StringDetector(BaseDetector):
 
         # 跳过常量定义行
         if self._is_constant_definition(line):
+            return findings
+
+        # 跳过日志语句（如果启用）
+        if self.ignore_logs and self._is_log_statement(line):
             return findings
 
         for match in self.STRING_PATTERN.finditer(line):

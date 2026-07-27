@@ -37,6 +37,7 @@ python3 -m hardcode_finder /path/to/your/project
 | `--type` | `-t` | 指定检测类型 | `--type string url` |
 | `--format` | `-f` | 输出格式 | `--format json` |
 | `--ignore` | `-i` | 忽略的目录（逗号分隔） | `--ignore build,dist` |
+| `--ignore-logs` | | 忽略日志语句中的硬编码 | `--ignore-logs` |
 | `--min-severity` | | 最低严重级别 | `--min-severity high` |
 | `--no-color` | | 禁用彩色输出 | `--no-color` |
 | `--no-suggestions` | | 不显示修改建议 | `--no-suggestions` |
@@ -93,6 +94,13 @@ hardcode-finder --format csv /path/to/project > report.csv
 
 ```bash
 hardcode-finder --ignore node_modules,build,vendor /path/to/project
+```
+
+### 8. 忽略日志语句中的硬编码
+
+```bash
+# 忽略 print, console.log, logger 等日志语句中的硬编码
+hardcode-finder --ignore-logs /path/to/project
 ```
 
 ## 输出格式

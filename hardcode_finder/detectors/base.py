@@ -20,6 +20,33 @@ class BaseDetector(ABC):
         re.compile(r"^static\s+(?:final\s+)?[A-Z_][A-Z0-9_]*\s*="),  # Java: static final CONSTANT = value
     ]
 
+    # 日志语句关键字
+    LOG_KEYWORDS = [
+        # Python
+        r"\bprint\s*\(",
+        r"\blogging\.",
+        r"\blogger\.",
+        r"\blog\.",
+        # JavaScript/TypeScript
+        r"\bconsole\.\s*(log|warn|error|info|debug)\s*\(",
+        # Java/Kotlin
+        r"\bLog\.\s*[diwev]\s*\(",
+        r"\bprintln\s*\(",
+        r"\bSystem\.out\.print",
+        # Swift
+        r"\bNSLog\s*\(",
+        r"\bos_log\s*\(",
+        # Go
+        r"\blog\.\s*(Printf|Println|Print)\s*\(",
+        r"\bfmt\.\s*(Printf|Println|Print)\s*\(",
+        # 通用日志方法
+        r"\.(debug|info|warn|error|warning|trace)\s*\(",
+        r"\b(LOG|LOGGER|log|logger)\s*\.",
+    ]
+
+    def __init__(self, ignore_logs: bool = False):
+        self.ignore_logs = ignore_logs
+
     @abstractmethod
     def detect(
         self,
@@ -36,6 +63,14 @@ class BaseDetector(ABC):
         stripped = line.strip()
         for pattern in self.CONSTANT_PATTERNS:
             if pattern.match(stripped):
+                return True
+        return False
+
+    def _is_log_statement(self, line: str) -> bool:
+        """检查是否为日志语句"""
+        stripped = line.strip()
+        for keyword in self.LOG_KEYWORDS:
+            if re.search(keyword, stripped, re.IGNORECASE):
                 return True
         return False
 

@@ -72,6 +72,10 @@ class ConfigDetector(BaseDetector):
         if self._is_constant_definition(line):
             return findings
 
+        # 跳过日志语句（如果启用）
+        if self.ignore_logs and self._is_log_statement(line):
+            return findings
+
         # 已检测过的位置去重（避免同一值被多个模式重复匹配）
         seen_positions: set[int] = set()
 

@@ -55,6 +55,10 @@ class UrlDetector(BaseDetector):
         if self._is_constant_definition(line):
             return findings
 
+        # 跳过日志语句（如果启用）
+        if self.ignore_logs and self._is_log_statement(line):
+            return findings
+
         # 检测完整 URL
         findings.extend(self._detect_pattern(
             self.URL_PATTERN, line, line_number, file_path, "URL"

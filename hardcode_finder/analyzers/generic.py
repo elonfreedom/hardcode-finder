@@ -63,19 +63,20 @@ class GenericAnalyzer(BaseAnalyzer):
         detect_urls: bool = True,
         detect_configs: bool = True,
         detect_layouts: bool = True,
+        ignore_logs: bool = False,
     ):
         self.detectors = []
 
         if detect_strings:
-            self.detectors.append(StringDetector())
+            self.detectors.append(StringDetector(ignore_logs=ignore_logs))
         if detect_numbers:
-            self.detectors.append(NumberDetector())
+            self.detectors.append(NumberDetector(ignore_logs=ignore_logs))
         if detect_urls:
-            self.detectors.append(UrlDetector())
+            self.detectors.append(UrlDetector(ignore_logs=ignore_logs))
         if detect_configs:
-            self.detectors.append(ConfigDetector())
+            self.detectors.append(ConfigDetector(ignore_logs=ignore_logs))
         if detect_layouts:
-            self.detectors.append(LayoutDetector())
+            self.detectors.append(LayoutDetector(ignore_logs=ignore_logs))
 
     def analyze(self, content: str, file_path: str) -> list[Finding]:
         """分析文件内容"""
