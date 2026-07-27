@@ -74,7 +74,13 @@ class TestUrlDetector:
         self.detector = UrlDetector()
 
     def test_detect_url(self):
+        # 常量定义应该被跳过
         line = 'API_URL = "https://api.example.com/v1/users"'
+        findings = self.detector.detect(line, 1, "test.js")
+        assert len(findings) == 0
+
+        # 非常量使用应该被检测
+        line = 'url = "https://api.example.com/v1/users"'
         findings = self.detector.detect(line, 1, "test.js")
         assert len(findings) == 1
         assert findings[0].severity.value == "high"

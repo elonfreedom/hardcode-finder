@@ -51,6 +51,10 @@ class UrlDetector(BaseDetector):
         if stripped.startswith("//") or stripped.startswith("#") or stripped.startswith("*"):
             return findings
 
+        # 跳过常量定义行
+        if self._is_constant_definition(line):
+            return findings
+
         # 检测完整 URL
         findings.extend(self._detect_pattern(
             self.URL_PATTERN, line, line_number, file_path, "URL"

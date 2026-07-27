@@ -53,12 +53,8 @@ class NumberDetector(BaseDetector):
         if stripped.startswith("//") or stripped.startswith("#") or stripped.startswith("*"):
             return findings
 
-        # 跳过常量定义行（大写变量名 = 数字）
-        if re.match(r"^[A-Z_][A-Z0-9_]*\s*=\s*-?\d", stripped):
-            return findings
-
-        # 跳过 const 常量定义
-        if re.match(r"^const\s+[A-Z_][A-Z0-9_]*\s*=\s*-?\d", stripped):
+        # 跳过常量定义行
+        if self._is_constant_definition(line):
             return findings
 
         # 跳过枚举值

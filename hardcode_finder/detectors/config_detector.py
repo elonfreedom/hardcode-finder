@@ -68,6 +68,13 @@ class ConfigDetector(BaseDetector):
         if stripped.startswith("//") or stripped.startswith("#") or stripped.startswith("*"):
             return findings
 
+        # 跳过常量定义行
+        if self._is_constant_definition(line):
+            return findings
+
+        # 已检测过的位置去重（避免同一值被多个模式重复匹配）
+        seen_positions: set[int] = set()
+
         for keywords, config in self.CONFIG_PATTERNS.items():
             pattern = config["pattern"]
             suggestion_template = config["suggestion"]
@@ -76,8 +83,15 @@ class ConfigDetector(BaseDetector):
                 # 获取匹配的值
                 if match.groups():
                     value = match.group(1)
+                    value_pos = match.start(1)
                 else:
                     value = match.group()
+                    value_pos = match.start()
+
+                # 跳过已检测过的位置
+                if value_pos in seen_positions:
+                    continue
+                seen_positions.add(value_pos)
 
                 # 确定严重级别
                 if "password" in keywords or "secret" in keywords or "密码" in keywords or "密钥" in keywords:

@@ -48,6 +48,10 @@ class StringDetector(BaseDetector):
         if any(keyword in stripped for keyword in ["import ", "require(", "from "]):
             return findings
 
+        # 跳过常量定义行
+        if self._is_constant_definition(line):
+            return findings
+
         for match in self.STRING_PATTERN.finditer(line):
             value = match.group()
             # 去掉引号

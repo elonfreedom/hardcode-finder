@@ -96,12 +96,6 @@ class LayoutDetector(BaseDetector):
     # 可接受的小数值（常用于 0-1 之间的比例或倍数）
     ACCEPTABLE_VALUES = {0, 0.0, 1, 1.0, 2, 2.0}
 
-    # 常量定义行应跳过
-    CONST_LINE_PATTERN = re.compile(
-        r"^(?:const|final|static\s+const|var|let|readonly\s+)?\s*"
-        r"[A-Z_][A-Z0-9_]*\s*[:=]",
-    )
-
     def detect(
         self,
         line: str,
@@ -117,7 +111,7 @@ class LayoutDetector(BaseDetector):
             return findings
 
         # 跳过常量定义行
-        if self.CONST_LINE_PATTERN.match(stripped):
+        if self._is_constant_definition(line):
             return findings
 
         # 跳过 import / require
