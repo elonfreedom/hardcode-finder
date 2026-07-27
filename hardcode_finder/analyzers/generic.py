@@ -8,6 +8,7 @@ from hardcode_finder.detectors import (
     NumberDetector,
     UrlDetector,
     ConfigDetector,
+    LayoutDetector,
 )
 from hardcode_finder.models import Finding
 
@@ -61,6 +62,7 @@ class GenericAnalyzer(BaseAnalyzer):
         detect_numbers: bool = True,
         detect_urls: bool = True,
         detect_configs: bool = True,
+        detect_layouts: bool = True,
     ):
         self.detectors = []
 
@@ -72,6 +74,8 @@ class GenericAnalyzer(BaseAnalyzer):
             self.detectors.append(UrlDetector())
         if detect_configs:
             self.detectors.append(ConfigDetector())
+        if detect_layouts:
+            self.detectors.append(LayoutDetector())
 
     def analyze(self, content: str, file_path: str) -> list[Finding]:
         """分析文件内容"""

@@ -11,6 +11,7 @@ class FindingType(str, Enum):
     NUMBER = "number"
     URL = "url"
     CONFIG = "config"
+    LAYOUT = "layout"
 
 
 class Severity(str, Enum):

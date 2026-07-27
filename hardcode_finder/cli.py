@@ -44,7 +44,7 @@ def create_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "-t", "--type",
         type=str,
-        choices=["string", "number", "url", "config"],
+        choices=["string", "number", "url", "config", "layout"],
         nargs="+",
         help="指定要检测的硬编码类型",
     )
@@ -109,12 +109,14 @@ def main(args: list[str] = None) -> int:
     detect_numbers = True
     detect_urls = True
     detect_configs = True
+    detect_layouts = True
 
     if parsed_args.type:
         detect_strings = "string" in parsed_args.type
         detect_numbers = "number" in parsed_args.type
         detect_urls = "url" in parsed_args.type
         detect_configs = "config" in parsed_args.type
+        detect_layouts = "layout" in parsed_args.type
 
     # 创建分析器
     analyzer = GenericAnalyzer(
@@ -122,6 +124,7 @@ def main(args: list[str] = None) -> int:
         detect_numbers=detect_numbers,
         detect_urls=detect_urls,
         detect_configs=detect_configs,
+        detect_layouts=detect_layouts,
     )
 
     # 创建扫描器

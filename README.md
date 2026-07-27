@@ -155,6 +155,7 @@ Hardcode Finder 扫描报告
 | `number` | 魔法数字 | `3600`, `50`, `1024` | Low / Medium |
 | `url` | URL 和 API 端点 | `https://api.example.com`, `/api/v1/users` | High |
 | `config` | 配置值 | `timeout=30`, `PAGE_SIZE=20` | Medium |
+| `layout` | UI 布局硬编码 | `margin: 16px`, `.padding(12)`, `EdgeInsets.all(16)` | Medium |
 
 ## 支持的语言
 
@@ -299,6 +300,59 @@ with open("config.yaml") as f:
     timeout = config["timeout"]
     page_size = config["page_size"]
 ```
+
+### 布局硬编码
+
+```css
+/* 之前 */
+.card {
+    margin: 16px;
+    padding: 12px;
+    border-radius: 8px;
+    height: 48px;
+    font-size: 14px;
+}
+
+/* 之后（使用设计 Token） */
+.card {
+    margin: var(--spacing-md);
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-md);
+    height: var(--component-height-md);
+    font-size: var(--font-size-body);
+}
+```
+
+```swift
+// 之前
+Text("Hello")
+    .padding(16)
+    .cornerRadius(12)
+    .frame(width: 200, height: 48)
+
+// 之后（使用 DesignTokens）
+Text("Hello")
+    .padding(DesignTokens.spacing.md)
+    .cornerRadius(DesignTokens.radius.md)
+    .frame(width: 200, height: 48)
+```
+
+支持检测的布局属性：
+- **间距**: margin, padding (含 top/right/bottom/left 方向)
+- **圆角**: border-radius, cornerRadius, BorderRadius.circular
+- **尺寸**: width, height, min/max-width/height
+- **字体**: font-size, line-height, letter-spacing
+- **间距**: gap, row-gap, column-gap
+- **定位**: top, right, bottom, left, offset
+- **边框**: border-width
+- **阴影**: box-shadow
+
+支持的框架语法：
+- **CSS/Sass/Less**: `margin: 16px;`, `padding: 1.5rem;`
+- **SwiftUI**: `.padding(16)`, `.cornerRadius(12)`, `.frame(width: 200)`
+- **Flutter**: `EdgeInsets.all(16)`, `BorderRadius.circular(12)`
+- **React Native**: `marginTop: 16`, `borderRadius: 8`
+- **Android XML**: `android:layout_margin="16dp"`
 
 ## 常见问题
 

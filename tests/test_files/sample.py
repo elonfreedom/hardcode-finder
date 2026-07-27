@@ -38,3 +38,24 @@ class Config:
     SECRET_KEY = "my_secret_key_123"
     EMAIL = "admin@example.com"
     DEBUG = True
+
+# 布局硬编码示例（应被 LayoutDetector 检测）
+CSS_STYLE = """
+.card {
+    margin: 16px;
+    padding: 12px;
+    border-radius: 8px;
+    width: 200px;
+    height: 48px;
+    font-size: 14px;
+    gap: 24px;
+}
+"""
+
+def render_swiftui():
+    return (
+        Text("Hello")
+        .padding(16)
+        .cornerRadius(12)
+        .frame(width: 200, height: 48)
+    )

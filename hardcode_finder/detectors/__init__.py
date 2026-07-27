@@ -3,6 +3,7 @@ from .string_detector import StringDetector
 from .number_detector import NumberDetector
 from .url_detector import UrlDetector
 from .config_detector import ConfigDetector
+from .layout_detector import LayoutDetector
 
 __all__ = [
     "BaseDetector",
@@ -10,4 +11,5 @@ __all__ = [
     "NumberDetector",
     "UrlDetector",
     "ConfigDetector",
+    "LayoutDetector",
 ]
